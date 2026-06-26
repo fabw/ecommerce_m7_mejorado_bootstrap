@@ -12,7 +12,7 @@ El proyecto utiliza el ORM de Django para gestionar la persistencia de datos y S
 Repositorio del proyecto:
 
 ```text
-https://github.com/fblazquezweber/ecommerce_m7.git
+https://github.com/fabw/ecommerce_m7_mejorado_bootstrap.git
 ```
 
 ## TecnologÃ­as utilizadas
@@ -237,7 +237,7 @@ Durante la confirmaciÃ³n de compra:
 Ubicarse en la carpeta donde se quiera trabajar y clonar el repositorio:
 
 ```powershell
-git clone https://github.com/fblazquezweber/ecommerce_m7.git
+git clone https://github.com/fabw/ecommerce_m7_mejorado_bootstrap.git
 ```
 
 Entrar en la carpeta del proyecto:
