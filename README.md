@@ -1,21 +1,21 @@
-# E-commerce M7 - Proyecto final con Django
+﻿# E-commerce M7 - Proyecto final con Django
 
-## Descripción
+## DescripciÃ³n
 
-Este proyecto corresponde a la entrega final del módulo de e-commerce desarrollado con Django.
-La aplicación implementa un flujo básico de tienda en línea con autenticación de usuarios, roles, catálogo de productos, administración de productos, carrito de compras, confirmación de compra y registro de órdenes en base de datos.
+Este proyecto corresponde a la entrega final del mÃ³dulo de e-commerce desarrollado con Django.
+La aplicaciÃ³n implementa un flujo bÃ¡sico de tienda en lÃ­nea con autenticaciÃ³n de usuarios, roles, catÃ¡logo de productos, administraciÃ³n de productos, carrito de compras, confirmaciÃ³n de compra y registro de Ã³rdenes en base de datos.
 
 El proyecto utiliza el ORM de Django para gestionar la persistencia de datos y SQLite como motor de base de datos local.
 
-## Repositorio público
+## Repositorio pÃºblico
 
 Repositorio del proyecto:
 
 ```text
-https://github.com/fabw/ecommerce_m7.git
+https://github.com/fblazquezweber/ecommerce_m7.git
 ```
 
-## Tecnologías utilizadas
+## TecnologÃ­as utilizadas
 
 * Python
 * Django
@@ -24,25 +24,25 @@ https://github.com/fabw/ecommerce_m7.git
 * CSS
 * Bootstrap 5
 * Django ORM
-* Sistema de autenticación de Django
+* Sistema de autenticaciÃ³n de Django
 
 ## Funcionalidades principales
 
-### Autenticación y roles
+### AutenticaciÃ³n y roles
 
 El sistema incluye dos tipos de usuario:
 
 * **Administrador**
 
-  * Puede iniciar sesión.
-  * Puede acceder al panel de administración de productos.
+  * Puede iniciar sesiÃ³n.
+  * Puede acceder al panel de administraciÃ³n de productos.
   * Puede crear, editar y eliminar productos.
-  * Puede revisar órdenes registradas desde el panel admin de Django.
+  * Puede revisar Ã³rdenes registradas desde el panel admin de Django.
 
 * **Cliente**
 
-  * Puede iniciar sesión.
-  * Puede ver el catálogo de productos.
+  * Puede iniciar sesiÃ³n.
+  * Puede ver el catÃ¡logo de productos.
   * Puede agregar productos al carrito.
   * Puede actualizar cantidades.
   * Puede quitar productos del carrito.
@@ -55,19 +55,19 @@ El sistema incluye dos tipos de usuario:
 
 ```text
 Usuario: admin@demo.com
-Contraseña: Admin12345*
+ContraseÃ±a: Admin12345*
 ```
 
 ### Usuario cliente
 
 ```text
 Usuario: cliente@demo.com
-Contraseña: Cliente12345*
+ContraseÃ±a: Cliente12345*
 ```
 
 ## Modelos principales
 
-La aplicación principal se llama `products`.
+La aplicaciÃ³n principal se llama `products`.
 
 ### Categoria
 
@@ -79,7 +79,7 @@ Campos principales:
 
 ### Producto
 
-Modelo utilizado para registrar los productos del catálogo.
+Modelo utilizado para registrar los productos del catÃ¡logo.
 
 Campos principales:
 
@@ -116,49 +116,49 @@ Campos principales:
 
 ## Rutas principales
 
-### Autenticación
+### AutenticaciÃ³n
 
 ```text
 /login/
 ```
 
-Pantalla de inicio de sesión.
+Pantalla de inicio de sesiÃ³n.
 
 ```text
 /logout/
 ```
 
-Cierre de sesión.
+Cierre de sesiÃ³n.
 
-### Catálogo y productos
+### CatÃ¡logo y productos
 
 ```text
 /products/
 ```
 
 Listado de productos.
-El administrador ve opciones de creación, edición y eliminación.
+El administrador ve opciones de creaciÃ³n, ediciÃ³n y eliminaciÃ³n.
 El cliente ve opciones para agregar productos al carrito.
 
 ```text
 /products/create/
 ```
 
-Creación de productos.
+CreaciÃ³n de productos.
 Solo disponible para administrador.
 
 ```text
 /products/edit/<id>/
 ```
 
-Edición de productos.
+EdiciÃ³n de productos.
 Solo disponible para administrador.
 
 ```text
 /products/delete/<id>/
 ```
 
-Eliminación de productos.
+EliminaciÃ³n de productos.
 Solo disponible para administrador.
 
 ### Carrito y compra
@@ -191,7 +191,7 @@ Quitar producto del carrito.
 /products/checkout/
 ```
 
-Confirmación de compra.
+ConfirmaciÃ³n de compra.
 
 ```text
 /products/order/success/<id>/
@@ -208,36 +208,36 @@ Resumen de orden confirmada.
 Desde el panel admin se pueden revisar:
 
 * Usuarios
-* Categorías
+* CategorÃ­as
 * Productos
-* Órdenes
-* Ítems de orden
+* Ã“rdenes
+* Ãtems de orden
 
 ## Flujo principal del sistema
 
 El flujo principal implementado es:
 
 ```text
-Login → Catálogo → Agregar productos → Ver carrito → Confirmar compra → Orden registrada
+Login â†’ CatÃ¡logo â†’ Agregar productos â†’ Ver carrito â†’ Confirmar compra â†’ Orden registrada
 ```
 
-Durante la confirmación de compra:
+Durante la confirmaciÃ³n de compra:
 
 * Se registra una orden en la base de datos.
 * La orden queda asociada al usuario autenticado.
-* Se guardan los productos comprados como ítems de la orden.
+* Se guardan los productos comprados como Ã­tems de la orden.
 * Se calcula el total de la compra.
 * Se descuenta el stock de los productos comprados.
-* El carrito se vacía después de confirmar la compra.
+* El carrito se vacÃ­a despuÃ©s de confirmar la compra.
 
-## Instalación y ejecución local
+## InstalaciÃ³n y ejecuciÃ³n local
 
 ### 1. Clonar o descargar el proyecto
 
 Ubicarse en la carpeta donde se quiera trabajar y clonar el repositorio:
 
 ```powershell
-git clone https://github.com/fabw/ecommerce_m7.git
+git clone https://github.com/fblazquezweber/ecommerce_m7.git
 ```
 
 Entrar en la carpeta del proyecto:
@@ -254,7 +254,7 @@ Si se entrega como archivo `.zip`, descomprimir el proyecto y abrir la carpeta e
 python -m venv venv
 ```
 
-### 3. Permitir activación del entorno virtual en PowerShell
+### 3. Permitir activaciÃ³n del entorno virtual en PowerShell
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -280,7 +280,7 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-### 7. Cargar datos iniciales del catálogo
+### 7. Cargar datos iniciales del catÃ¡logo
 
 ```powershell
 python manage.py shell -c "exec(open('products/seed_data.py', encoding='utf-8').read())"
@@ -294,7 +294,7 @@ Si la base de datos entregada no incluye los usuarios de prueba, ejecutar:
 python manage.py shell -c "from django.contrib.auth.models import User; admin, _ = User.objects.get_or_create(username='admin@demo.com'); admin.email='admin@demo.com'; admin.is_staff=True; admin.is_superuser=True; admin.set_password('Admin12345*'); admin.save(); cliente, _ = User.objects.get_or_create(username='cliente@demo.com'); cliente.email='cliente@demo.com'; cliente.is_staff=False; cliente.is_superuser=False; cliente.set_password('Cliente12345*'); cliente.save(); print('Usuarios de prueba creados correctamente')"
 ```
 
-### 9. Revisar configuración del proyecto
+### 9. Revisar configuraciÃ³n del proyecto
 
 ```powershell
 python manage.py check
@@ -322,35 +322,35 @@ http://127.0.0.1:8000/
 
 ### Prueba como administrador
 
-1. Iniciar sesión con `admin@demo.com`.
-2. Revisar el catálogo.
+1. Iniciar sesiÃ³n con `admin@demo.com`.
+2. Revisar el catÃ¡logo.
 3. Crear un producto.
 4. Editar un producto.
 5. Eliminar un producto.
 6. Entrar al panel `/admin/`.
-7. Revisar productos y órdenes.
+7. Revisar productos y Ã³rdenes.
 
 ### Prueba como cliente
 
-1. Iniciar sesión con `cliente@demo.com`.
-2. Revisar el catálogo.
+1. Iniciar sesiÃ³n con `cliente@demo.com`.
+2. Revisar el catÃ¡logo.
 3. Agregar productos al carrito.
 4. Entrar a `Ver carrito`.
 5. Actualizar cantidades.
-6. Quitar algún producto.
+6. Quitar algÃºn producto.
 7. Confirmar compra.
 8. Revisar el resumen de la orden.
 
 ## Validaciones implementadas
 
-El proyecto incluye validaciones básicas:
+El proyecto incluye validaciones bÃ¡sicas:
 
 * Precio mayor a 0.
 * Cantidad del carrito mayor a 0.
 * Control de stock disponible.
-* Bloqueo de creación, edición y eliminación de productos para usuarios no administradores.
-* Acceso al catálogo solo para usuarios autenticados.
-* Acceso a órdenes limitado al cliente dueño de la orden, salvo administrador.
+* Bloqueo de creaciÃ³n, ediciÃ³n y eliminaciÃ³n de productos para usuarios no administradores.
+* Acceso al catÃ¡logo solo para usuarios autenticados.
+* Acceso a Ã³rdenes limitado al cliente dueÃ±o de la orden, salvo administrador.
 
 ## Mensajes del sistema
 
@@ -363,23 +363,23 @@ Se utilizan mensajes de Django para informar acciones como:
 * Cantidad actualizada.
 * Producto eliminado del carrito.
 * Compra confirmada.
-* Errores por carrito vacío o stock insuficiente.
+* Errores por carrito vacÃ­o o stock insuficiente.
 
 ## Mejoras de interfaz y usabilidad
 
-Se incorporaron mejoras visuales y de navegación:
+Se incorporaron mejoras visuales y de navegaciÃ³n:
 
-* Integración de Bootstrap 5 mediante CDN.
+* IntegraciÃ³n de Bootstrap 5 mediante CDN.
 * Hoja de estilos propia en `products/static/products/css/styles.css`.
-* Barra de navegación con usuario autenticado y cierre de sesión.
+* Barra de navegaciÃ³n con usuario autenticado y cierre de sesiÃ³n.
 * Pantalla de login personalizada.
-* Catálogo con tabla responsive.
+* CatÃ¡logo con tabla responsive.
 * Badges para estado y stock.
-* Filtros por búsqueda, categoría y estado.
+* Filtros por bÃºsqueda, categorÃ­a y estado.
 * Vista de carrito.
-* Vista de confirmación de compra.
+* Vista de confirmaciÃ³n de compra.
 * Vista de orden confirmada.
-* Diferenciación visual entre panel de administración y catálogo para clientes.
+* DiferenciaciÃ³n visual entre panel de administraciÃ³n y catÃ¡logo para clientes.
 
 ## Archivos principales
 
@@ -412,16 +412,16 @@ products/static/products/css/styles.css
 Se recomienda incluir capturas de:
 
 * Pantalla de login.
-* Catálogo como administrador.
-* Catálogo como cliente.
-* Formulario de creación o edición de producto.
+* CatÃ¡logo como administrador.
+* CatÃ¡logo como cliente.
+* Formulario de creaciÃ³n o ediciÃ³n de producto.
 * Carrito con productos agregados.
-* Confirmación de compra.
+* ConfirmaciÃ³n de compra.
 * Orden registrada.
-* Panel admin mostrando órdenes.
+* Panel admin mostrando Ã³rdenes.
 * Detalle de orden con productos comprados.
 * Resultado de `python manage.py check`.
 
 ## Estado final del proyecto
 
-El proyecto queda preparado como versión final para portafolio profesional, integrando autenticación, roles, catálogo persistente, administración de productos, carrito funcional, confirmación de compra, registro de órdenes y documentación básica para ejecución local.
+El proyecto queda preparado como versiÃ³n final para portafolio profesional, integrando autenticaciÃ³n, roles, catÃ¡logo persistente, administraciÃ³n de productos, carrito funcional, confirmaciÃ³n de compra, registro de Ã³rdenes y documentaciÃ³n bÃ¡sica para ejecuciÃ³n local.
