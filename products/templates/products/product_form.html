@@ -1,0 +1,52 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ titulo }} | E-commerce M7{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <p class="text-uppercase text-muted small mb-1">Formulario de producto</p>
+                            <h1 class="h3 mb-0">{{ titulo }}</h1>
+                        </div>
+                        <a class="btn btn-outline-secondary btn-sm" href="{% url 'product_list' %}">Volver</a>
+                    </div>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+                                {% if field.field.widget.input_type == 'checkbox' %}
+                                    <div class="form-check">
+                                        {{ field }}
+                                        <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    </div>
+                                {% else %}
+                                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    {{ field }}
+                                {% endif %}
+
+                                {% if field.help_text %}
+                                    <div class="form-text">{{ field.help_text }}</div>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="d-flex justify-content-end gap-2 pt-2">
+                            <a class="btn btn-outline-secondary" href="{% url 'product_list' %}">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar producto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

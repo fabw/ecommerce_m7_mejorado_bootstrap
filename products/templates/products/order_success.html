@@ -1,0 +1,56 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Compra confirmada | E-commerce M7{% endblock %}
+
+{% block content %}
+    <section class="hero-section mb-4 rounded-4 p-4">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <p class="text-uppercase text-muted small mb-1">Orden registrada</p>
+                <h1 class="h2 mb-2">Compra confirmada correctamente</h1>
+                <p class="mb-0 text-muted">
+                    La orden fue guardada en la base de datos y asociada al usuario autenticado.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-primary" href="{% url 'product_list' %}">
+                    Volver al catálogo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Resumen de la orden</h2>
+
+            <p class="mb-1"><strong>Número de orden:</strong> #{{ orden.id }}</p>
+            <p class="mb-1"><strong>Usuario:</strong> {{ orden.usuario.username }}</p>
+            <p class="mb-1"><strong>Estado:</strong> {{ orden.get_estado_display }}</p>
+            <p class="mb-0"><strong>Total:</strong> €{{ orden.total }}</p>
+        </div>
+    </section>
+
+    <div class="table-responsive shadow-sm rounded-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio unitario</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in orden.items.all %}
+                    <tr>
+                        <td>{{ item.producto.nombre }}</td>
+                        <td>€{{ item.precio_unitario }}</td>
+                        <td>{{ item.cantidad }}</td>
+                        <td>€{{ item.subtotal }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
